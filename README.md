@@ -27,10 +27,7 @@ It also appends a system-prompt section for Google sessions indicating native `u
 The package targets the [`pi`](https://github.com/badlogic/pi-mono/tree/main/packages/coding-agent) coding agent. Pi loads extensions from `~/.pi/agent/extensions/`, project `.pi/extensions/`, or via the `--extension` / `-e` CLI flag.
 
 ```bash
-# From npm (once published)
-pi install git:github.com/code-yeongyu/pi-google-url-context
-
-# From git
+# From GitHub
 pi install git:github.com/code-yeongyu/pi-google-url-context
 
 # Manual placement
@@ -45,15 +42,19 @@ After installation, restart pi or run `/reload` inside an interactive session.
 
 ## Development
 
+Use Node.js 22.19+ on the 22.x line or Node.js 24.x, as in CI. `npm run check` also needs Bun 1.5.0 for its built-in linter and formatter. The extension itself does not require Bun.
+
 ```bash
-npm install
+npm ci
 npm test
 npm run typecheck
 npm run check
 pi -e ./src/index.ts
 ```
 
-The test suite uses vitest. TypeScript is strict, Node-only, and uses ESM imports with `.js` suffixes.
+The test suite uses Vitest. TypeScript is strict, Node-only, and uses ESM imports with `.js` suffixes.
+
+`npm run check` runs TypeScript 7.1.2, type-aware linting, formatting checks and the lint regression fixtures. Use `npm run lint:fix` for automatic fixes.
 
 ## Origin
 
