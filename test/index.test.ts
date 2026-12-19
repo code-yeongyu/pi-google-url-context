@@ -1,5 +1,6 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { afterEach, describe, expect, it, vi } from "vitest";
+
 import googleUrlContextExtension, {
 	addGoogleUrlContextToPayload,
 	GOOGLE_URL_CONTEXT_SECTION,
