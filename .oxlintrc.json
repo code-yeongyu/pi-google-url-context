@@ -2,15 +2,103 @@
 	"plugins": [
 		"typescript",
 		"unicorn",
-		"oxc"
+		"oxc",
+		"import"
 	],
 	"categories": {
 		"correctness": "error"
 	},
 	"rules": {
+		"array-callback-return": "error",
+		"eqeqeq": ["error", "always", { "null": "ignore" }],
+		"no-case-declarations": "error",
+		"no-cond-assign": ["error", "always"],
+		"no-control-regex": "off",
+		"no-dupe-args": "error",
+		"no-else-return": "error",
+		"no-empty": "error",
+		"no-extra-label": "error",
+		"no-fallthrough": "error",
+		"no-inner-declarations": "error",
+		"no-label-var": "error",
+		"no-lone-blocks": "error",
+		"no-new-symbol": "error",
+		"no-octal": "error",
+		"no-octal-escape": "error",
+		"no-prototype-builtins": "error",
+		"no-redeclare": "error",
+		"no-regex-spaces": "error",
+		"no-restricted-globals": ["error", "isFinite", "isNaN"],
+		"no-restricted-syntax": [
+			"error",
+			{
+				"selector": ":not(ForInStatement, ForOfStatement) > VariableDeclaration[kind=let] > VariableDeclarator:not([init]):not(:has(TSTypeAnnotation))",
+				"message": "Give an uninitialized let binding an explicit type."
+			},
+			{
+				"selector": ":not(ExpressionStatement, ForStatement) > AssignmentExpression",
+				"message": "Use a separate statement for an assignment instead of using its value."
+			}
+		],
+		"no-self-compare": "error",
+		"no-sequences": ["error", { "allowInParentheses": false }],
+		"no-template-curly-in-string": "error",
+		"no-unexpected-multiline": "error",
+		"no-unneeded-ternary": "error",
+		"no-unused-vars": ["error", { "args": "all", "argsIgnorePattern": "^_" }],
+		"no-use-before-define": ["error", { "functions": false, "typedefs": false, "ignoreTypeReferences": true }],
+		"no-useless-assignment": "error",
+		"no-useless-concat": "error",
+		"no-useless-constructor": "error",
+		"no-var": "error",
+		"prefer-arrow-callback": "error",
 		"prefer-const": "error",
+		"prefer-exponentiation-operator": "error",
+		"prefer-numeric-literals": "error",
+		"prefer-regex-literals": "error",
+		"prefer-rest-params": "error",
+		"prefer-spread": "error",
+		"sort-imports": ["error", { "ignoreDeclarationSort": true, "ignoreCase": true }],
+		"import/no-duplicates": "error",
+		"oxc/approx-constant": "error",
+		"oxc/misrefactored-assign-op": "error",
+		"oxc/no-accumulating-spread": "error",
+		"oxc/no-const-enum": "error",
+		"typescript/ban-ts-comment": ["error", { "ts-expect-error": true }],
+		"typescript/consistent-type-exports": "error",
+		"typescript/consistent-type-imports": "error",
+		"typescript/no-array-constructor": "error",
+		"typescript/no-empty-object-type": ["error", { "allowInterfaces": "always" }],
 		"typescript/no-explicit-any": "error",
+		"typescript/no-import-type-side-effects": "error",
+		"typescript/no-invalid-void-type": "error",
+		"typescript/no-misused-promises": "error",
+		"typescript/no-namespace": "error",
 		"typescript/no-non-null-assertion": "error",
-		"typescript/consistent-type-imports": "error"
-	}
+		"typescript/no-unnecessary-type-constraint": "error",
+		"typescript/no-unsafe-function-type": "error",
+		"typescript/prefer-function-type": "error",
+		"typescript/prefer-literal-enum-member": "error",
+		"typescript/prefer-optional-chain": "error",
+		"unicorn/new-for-builtins": "error",
+		"unicorn/no-accessor-recursion": "error",
+		"unicorn/no-array-for-each": "error",
+		"unicorn/no-instanceof-array": "error",
+		"unicorn/no-static-only-class": "error",
+		"unicorn/no-useless-switch-case": "error",
+		"unicorn/prefer-array-flat-map": "error",
+		"unicorn/prefer-array-index-of": "error",
+		"unicorn/prefer-date-now": "error"
+	},
+	"overrides": [
+		{
+			"files": ["test/**/*.ts"],
+			"plugins": ["typescript", "unicorn", "oxc", "import", "vitest"],
+			"rules": {
+				"vitest/no-disabled-tests": "error",
+				"vitest/no-focused-tests": "error",
+				"vitest/valid-expect": "error"
+			}
+		}
+	]
 }
